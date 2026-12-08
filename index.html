@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Katalog karya, data master, dan pencatatan kunjungan Pameran Seni MAX 12 bertema Surealisme.">
+  <title>MAX 12 | Katalog Pameran Surealisme</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#konten">Lewati ke konten</a>
+
+  <!-- Gerbang Masuk / Halaman Login -->
+  <section id="auth-gate" class="auth-gate" aria-label="Halaman masuk Pameran MAX 12">
+    <div class="auth-backdrop" aria-hidden="true">
+      <div class="auth-orb auth-orb-1"></div>
+      <div class="auth-orb auth-orb-2"></div>
+      <div class="auth-arch"></div>
+    </div>
+
+    <div class="auth-shell">
+      <div class="auth-intro">
+        <p class="eyebrow">Pameran Seni Kontemporer</p>
+        <h1>Pameran Seni MAX 12</h1>
+        <p class="theme-pill">Tema: Surealisme</p>
+        <p class="auth-lead">
+          Melangkah melewati batas antara realitas dan alam bawah sadar. Masuk sebagai pengunjung untuk menjelajahi karya instalasi, atau sebagai admin untuk mengelola katalog dan kunjungan.
+        </p>
+        <div class="auth-surreal-art" aria-hidden="true">
+          <div class="surreal-orbit">
+            <div class="surreal-portal">
+              <div class="surreal-prism"></div>
+            </div>
+          </div>
+          <span class="surreal-caption">Realitas · Imajinasi</span>
+        </div>
+      </div>
+
+      <div class="auth-card">
+        <div class="auth-tabs" role="tablist" aria-label="Pilih peran masuk">
+          <button id="tab-visitor" type="button" role="tab" aria-selected="true" aria-controls="panel-visitor" class="auth-tab is-active">
+            Pengunjung
+          </button>
+          <button id="tab-admin" type="button" role="tab" aria-selected="false" aria-controls="panel-admin" class="auth-tab">
+            Admin
+          </button>
+        </div>
+
+        <p id="auth-error" class="error" role="alert" hidden></p>
+
+        <!-- Form Login Pengunjung -->
+        <form id="panel-visitor" class="auth-form is-active" role="tabpanel" aria-labelledby="tab-visitor">
+          <div class="auth-form-head">
+            <h2>Buku Tamu Pengunjung</h2>
+            <p>Isi data kehadiran Anda untuk memasuki ruang pameran virtual.</p>
+          </div>
+          <label>
+            Nama lengkap (wajib)
+            <input type="text" name="nama" required maxlength="100" placeholder="Masukkan nama lengkap" autocomplete="name">
+          </label>
+          <div class="auth-row-2">
+            <label>
+              Semester (wajib)
+              <input type="number" name="semester" required min="1" max="14" placeholder="Contoh: 3">
+            </label>
+            <label>
+              Tanggal kehadiran (wajib)
+              <input type="date" name="tanggal" required>
+            </label>
+          </div>
+          <label>
+            Program studi (Prodi) (wajib)
+            <input type="text" name="prodi" required maxlength="100" placeholder="Contoh: Sistem Informasi">
+          </label>
+          <button type="submit" class="primary auth-submit">Masuk ke Pameran</button>
+        </form>
+
+        <!-- Form Login Admin -->
+        <form id="panel-admin" class="auth-form" role="tabpanel" aria-labelledby="tab-admin" hidden>
+          <div class="auth-form-head">
+            <h2>Masuk Pengelola (Admin)</h2>
+            <p>Gunakan akun pengelola untuk menambah atau mengubah data pameran.</p>
+          </div>
+          <label>
+            Email admin (wajib)
+            <input type="email" name="email" required maxlength="100" placeholder="Masukkan email admin" autocomplete="username">
+          </label>
+          <label>
+            Kata sandi (wajib)
+            <input type="password" name="password" required maxlength="100" placeholder="Masukkan kata sandi" autocomplete="current-password">
+          </label>
+          <button type="submit" class="primary auth-submit">Masuk sebagai Admin</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Aplikasi Utama -->
+  <div id="app-shell" class="wrapper" hidden>
+    <header class="top">
+      <a class="brand" href="#ringkasan">
+        <span class="brand-mark" aria-hidden="true">◈</span>
+        <span>MAX 12</span>
+      </a>
+      <nav aria-label="Navigasi utama">
+        <a href="#ringkasan">Ringkasan</a>
+        <a href="#karya">Karya</a>
+        <a href="#kategori">Jelajah Pameran</a>
+        <a href="#pengunjung" data-admin-only>Pengunjung</a>
+        <a href="#kunjungan" data-admin-only>Kunjungan</a>
+      </nav>
+      <div class="top-meta">
+        <span id="role-badge" class="mode"></span>
+        <button id="logout-btn" type="button" class="btn-ghost btn-sm">Keluar</button>
+      </div>
+    </header>
+
+    <p id="status" class="status" role="status" hidden></p>
+
+    <main id="konten" tabindex="-1">
+      <noscript><p class="empty">Aktifkan JavaScript untuk membuka katalog pameran MAX 12.</p></noscript>
+    </main>
+
+    <footer class="site-footer">
+      <p>Sistem Informasi Pameran MAX 12 · Tema Surealisme · Penyimpanan lokal browser (selaras skema MariaDB <code>max_12</code>).</p>
+      <button id="reset-demo" type="button" class="btn-ghost" data-admin-only>Reset data demo</button>
+    </footer>
+  </div>
+
+  <dialog id="detail-dialog" class="detail-dialog" aria-labelledby="detail-title">
+    <div class="detail-shell">
+      <div class="detail-header">
+        <div>
+          <p id="detail-kicker" class="eyebrow-dark"></p>
+          <h2 id="detail-title"></h2>
+        </div>
+        <button id="detail-close" type="button" class="btn-icon" aria-label="Tutup detail karya">✕</button>
+      </div>
+      <div id="detail-body" class="detail-body"></div>
+      <div class="form-actions">
+        <button id="detail-edit" type="button" data-admin-only>Ubah data karya</button>
+        <button id="detail-done" type="button" class="primary">Tutup</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="record">
+      <h2 id="editor-title"></h2>
+      <div id="fields"></div>
+      <p id="form-error" class="error" role="alert" hidden></p>
+      <div class="form-actions">
+        <button id="cancel" type="button">Batal</button>
+        <button class="primary" type="submit">Simpan</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
